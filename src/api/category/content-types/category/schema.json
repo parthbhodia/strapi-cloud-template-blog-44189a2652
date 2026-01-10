@@ -13,10 +13,20 @@
   "pluginOptions": {},
   "attributes": {
     "name": {
-      "type": "string"
+      "type": "string",
+      "required": true
     },
     "slug": {
-      "type": "uid"
+      "type": "uid",
+      "targetField": "name",
+      "required": true
+    },
+    "sort": {
+      "type": "integer",
+      "default": 0
+    },
+    "description": {
+      "type": "text"
     },
     "articles": {
       "type": "relation",
@@ -24,8 +34,11 @@
       "target": "api::article.article",
       "mappedBy": "category"
     },
-    "description": {
-      "type": "text"
+    "prompts": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::prompt.prompt",
+      "mappedBy": "category"
     }
   }
 }
